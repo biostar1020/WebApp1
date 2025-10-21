@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - JWT Authentication</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="login-box">
+            <h1>Welcome Back</h1>
+            <p class="subtitle">Please login to your account</p>
+
+            <form id="loginForm">
+                <div class="input-group">
+                    <label for="username">Username</label>
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Enter your username"
+                        required
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+                </div>
+
+                <div id="error-message" class="error-message"></div>
+
+                <button type="submit" id="loginBtn">
+                    <span class="btn-text">Login</span>
+                    <span class="loader" style="display: none;"></span>
+                </button>
+            </form>
+
+            <div class="demo-credentials">
+                <p><strong>Demo Credentials:</strong></p>
+                <p>Username: <code>admin</code> | Password: <code>admin123</code></p>
+                <p>Username: <code>user</code> | Password: <code>user123</code></p>
+            </div>
+        </div>
+
+        <!-- Dashboard (shown after login) -->
+        <div id="dashboard" class="dashboard" style="display: none;">
+            <div class="dashboard-content">
+                <h1>Dashboard</h1>
+                <div class="user-info">
+                    <h2>Welcome, <span id="displayUsername"></span>!</h2>
+                    <p>Email: <span id="displayEmail"></span></p>
+                    <p>User ID: <span id="displayUserId"></span></p>
+                </div>
+
+                <div class="token-info">
+                    <h3>JWT Token</h3>
+                    <textarea id="tokenDisplay" readonly></textarea>
+                </div>
+
+                <button id="testProtectedBtn" class="secondary-btn">Test Protected Route</button>
+                <div id="protectedResponse" class="response-box"></div>
+
+                <button id="logoutBtn" class="logout-btn">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saudi Arabia Salary Calculator with GOSI</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Saudi Arabia Salary Calculator</h1>
+            <p class="subtitle">Calculate your net salary with GOSI deductions</p>
+        </header>
+
+        <div class="calculator-card">
+            <form id="salaryForm">
+                <!-- Employee Type Selection -->
+                <div class="form-group">
+                    <label for="employeeType">Employee Type</label>
+                    <select id="employeeType" required>
+                        <option value="saudi-existing">Saudi National (Existing Employee - Before July 2024)</option>
+                        <option value="saudi-new">Saudi National (New Employee - After July 2024)</option>
+                        <option value="expatriate">Expatriate (Non-Saudi)</option>
+                    </select>
+                    <small class="help-text">Select your employment category</small>
+                </div>
+
+                <!-- Basic Salary -->
+                <div class="form-group">
+                    <label for="basicSalary">Basic Salary (SAR)</label>
+                    <input type="number" id="basicSalary" placeholder="Enter basic salary" min="0" step="0.01" required>
+                </div>
+
+                <!-- Housing Allowance -->
+                <div class="form-group">
+                    <label for="housingAllowance">Housing Allowance (SAR)</label>
+                    <input type="number" id="housingAllowance" placeholder="Enter housing allowance" min="0" step="0.01" value="0">
+                    <small class="help-text">GOSI is calculated on Basic + Housing</small>
+                </div>
+
+                <!-- Transportation Allowance -->
+                <div class="form-group">
+                    <label for="transportationAllowance">Transportation Allowance (SAR)</label>
+                    <input type="number" id="transportationAllowance" placeholder="Enter transportation allowance" min="0" step="0.01" value="0">
+                    <small class="help-text">Not subject to GOSI</small>
+                </div>
+
+                <!-- Other Allowances -->
+                <div class="form-group">
+                    <label for="otherAllowances">Other Allowances (SAR)</label>
+                    <input type="number" id="otherAllowances" placeholder="Enter other allowances" min="0" step="0.01" value="0">
+                    <small class="help-text">Not subject to GOSI</small>
+                </div>
+
+                <!-- Calculate Button -->
+                <button type="submit" class="btn-calculate">Calculate Salary</button>
+            </form>
+
+            <!-- Results Section -->
+            <div id="results" class="results hidden">
+                <h2>Salary Breakdown</h2>
+
+                <div class="result-section">
+                    <h3>Income Components</h3>
+                    <div class="result-row">
+                        <span>Basic Salary:</span>
+                        <span id="displayBasicSalary" class="amount">0.00 SAR</span>
+                    </div>
+                    <div class="result-row">
+                        <span>Housing Allowance:</span>
+                        <span id="displayHousingAllowance" class="amount">0.00 SAR</span>
+                    </div>
+                    <div class="result-row">
+                        <span>Transportation Allowance:</span>
+                        <span id="displayTransportationAllowance" class="amount">0.00 SAR</span>
+                    </div>
+                    <div class="result-row">
+                        <span>Other Allowances:</span>
+                        <span id="displayOtherAllowances" class="amount">0.00 SAR</span>
+                    </div>
+                    <div class="result-row total">
+                        <span>Gross Salary:</span>
+                        <span id="displayGrossSalary" class="amount">0.00 SAR</span>
+                    </div>
+                </div>
+
+                <div class="result-section">
+                    <h3>GOSI Deductions</h3>
+                    <div class="result-row">
+                        <span>GOSI Base Amount:</span>
+                        <span id="displayGosiBase" class="amount">0.00 SAR</span>
+                    </div>
+                    <div id="gosiBreakdown"></div>
+                    <div class="result-row deduction">
+                        <span>Employee GOSI Contribution:</span>
+                        <span id="displayEmployeeGosi" class="amount negative">0.00 SAR</span>
+                    </div>
+                    <div class="result-row info-row">
+                        <span>Employer GOSI Contribution:</span>
+                        <span id="displayEmployerGosi" class="amount info">0.00 SAR</span>
+                    </div>
+                </div>
+
+                <div class="result-section final">
+                    <div class="result-row net-salary">
+                        <span>Net Salary (Take Home):</span>
+                        <span id="displayNetSalary" class="amount highlight">0.00 SAR</span>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <h4>GOSI Information</h4>
+                    <p id="gosiInfo"></p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <div class="disclaimer">
+                <strong>Disclaimer:</strong> This calculator is for informational purposes only.
+                Actual deductions may vary based on individual circumstances and current regulations.
+                Please consult with your employer or GOSI for accurate information.
+            </div>
+            <div class="gosi-info-section">
+                <h3>GOSI Rates Reference (2025)</h3>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h4>Saudi Nationals (Existing)</h4>
+                        <p>Employed before July 3, 2024</p>
+                        <ul>
+                            <li>Employee: 9.75% (9% pension + 0.75% unemployment)</li>
+                            <li>Employer: 11.75% (9% pension + 2% disability + 0.75% unemployment)</li>
+                        </ul>
+                    </div>
+                    <div class="info-card">
+                        <h4>Saudi Nationals (New)</h4>
+                        <p>Employed after July 3, 2024</p>
+                        <ul>
+                            <li>Employee: 9.5% (as of July 2025)</li>
+                            <li>Employer: 11.5%</li>
+                            <li>Rates increase 0.5% annually until 2028</li>
+                        </ul>
+                    </div>
+                    <div class="info-card">
+                        <h4>Expatriates</h4>
+                        <p>Non-Saudi employees</p>
+                        <ul>
+                            <li>Employee: 0%</li>
+                            <li>Employer: 2% (occupational hazards only)</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="limits-info">
+                    <p><strong>GOSI Calculation Base:</strong> Basic Salary + Housing Allowance</p>
+                    <p><strong>Minimum Base:</strong> 1,500 SAR | <strong>Maximum Base:</strong> 45,000 SAR</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
